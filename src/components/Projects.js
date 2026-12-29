@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
 import { ProjectCard } from "./ProjectCard";
+import "./Projects.css";
 
 
-import ChillerAndRef from "../assets/img/ChillerAndRef.png";
-import DockerApp from "../assets/img/DockerApp.png";
 import AWSMulitRegion from "../assets/img/AWSMulitRegion.png";
-import HVAC from "../assets/img/HVAC.png";
-import Thermostate from "../assets/img/Thermostate.png";
-import PersonalNewFetcer from "../assets/img/PersonalNewFetcer.png";
+import JobHunter from "../assets/img/JobHunter.svg";
+import AiDating from "../assets/img/AiDating.svg";
 
 
 import "animate.css";
@@ -18,32 +16,8 @@ export const Projects = () => {
 
   const projects = [
     {
-      title: "Refrigeration & Chiller Monitoring System (mobile app and web)",
-      description: "Refrigeration and chiller monitoring platform.",
-      imgUrl: ChillerAndRef,
-      bullets: [
-        "Add and manage multiple controllers in one system",
-        "Set and update temperature values remotely",
-        "Detect faults and trigger alerts in real time",
-        "Send notifications by SMS and email",
-        "Show live status and telemetry in a web and mobile dashboard",
-      ],
-    },
-    {
-      title: "C# Application with Docker and CI/CD",
-      description: "C# app deployment pipeline with Docker and GitHub Actions.",
-      imgUrl: DockerApp,
-      bullets: [
-        "Built the app in C# and packaged it with Docker",
-        "Created GitHub Actions workflow for automatic build and test",
-        "Pushed consistent Docker images for each update",
-        "Reduced manual deployment work with one pipeline",
-        "Made releases faster and easier to maintain",
-      ],
-    },
-    {
       title: "AWS multi region cloud application",
-      description: "Library management in WinForms",
+      description: "Multi-region AWS architecture with failover.",
       imgUrl: AWSMulitRegion,
       bullets: [
         "Built a multi-region AWS architecture with independent game instances per region and failover-based traffic switching using EC2 and Fargate",
@@ -54,39 +28,26 @@ export const Projects = () => {
       ],
     },
     {
-      title: "HVAC Control System",
-      description: "HVAC control app with Raspberry Pi integration.",
-      imgUrl:HVAC,
+      title: "Job Hunter Bot",
+      description: "Automated job search pipeline running in Docker.",
+      imgUrl: JobHunter,
       bullets: [
-        "Built around NASA communication protocol",
-        "Connected the system to a Raspberry Pi controller",
-        "Managed HVAC devices like evaporators and ventilators",
-        "Controlled multiple rooms from one interface",
-        "Improved stability and day-to-day climate control operations",
+        "Slim, layer-cached Docker image with health check",
+        "Docker Compose with CPU/RAM limits, log rotation and persistent volumes",
+        "Automated pipeline: CV analysis, job search, AI scoring, Telegram alerts",
+        "SQLite data layer with deduplication, plus a stats and error dashboard",
       ],
     },
     {
-      title: "thermostat touch screen ESP32",
-      description: "Smart thermostat with touch interface on ESP32.",
-      imgUrl:Thermostate,
+      title: "AI Dating Profile - DevOps Playground",
+      description: "DevOps pipeline around .NET microservices.",
+      imgUrl: AiDating,
       bullets: [
-        "Built the thermostat on ESP32 in C/C++",
-        "Used LVGL for the on-screen user interface",
-        "Integrated GT911 touch controller for touch input",
-        "Displayed real-time temperature data",
-        "Enabled quick and responsive temperature control",
-      ],
-    },
-    {
-      title: "Personal news Fetcher",
-      description: "Personalized news email service using microservices architecture.",
-      imgUrl:PersonalNewFetcer,
-      bullets: [
-        "Built with .NET using three microservices",
-        "Used RabbitMQ and Dapr for service communication",
-        "Users register and select their preferred news topics",
-        "System collects fresh updates every day",
-        "Sends each user a daily email with relevant news",
+        "CI with reusable workflows, path filters and dependency caching",
+        "Multi-arch Docker images (amd64/arm64) published to GHCR",
+        "Trivy image scanning for HIGH and CRITICAL vulnerabilities",
+        "Docker Compose with Dapr sidecars, secrets kept in environment files",
+        "Next phase (planned): Kubernetes deployment with Helm",
       ],
     },
   ];
@@ -98,30 +59,10 @@ export const Projects = () => {
   };
 
   const technologies = [
-    ".NET / .NET Core",
-    "C#",
-    "Python",
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "React",
-    "Angular",
-    "WPF",
-    "WinForms",
-    "MVC",
-    "REST API",
-    "JWT",
-    "Socket.IO",
-    "Docker",
-    "CI/CD (GitHub Actions)",
-    "AWS",
-    "Azure",
-    "MongoDB",
-    "SQL",
-    "Linux",
-    "Raspberry Pi",
-    "ESP32",
-    "LVGL",
+    "AWS", "Azure", "Docker", "Podman", "Kubernetes", "Helm", "Terraform", "CloudFormation",
+    "GitHub Actions", "Azure DevOps", "Linux", "Bash", "SQL Server", "Oracle", "MongoDB", "SQLite",
+    "Snowflake", "dbt", "Azure Data Factory", "Python", "C#", ".NET / .NET Core", "REST API",
+    "RabbitMQ", "Dapr", "Raspberry Pi", "ESP32",
   ];
 
   const challengePoints = [

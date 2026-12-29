@@ -1,124 +1,74 @@
+import "./Skills.css";
 
-import Carousel from 'react-multi-carousel';
-import 'react-multi-carousel/lib/styles.css';
-import arrow1 from "../assets/img/arrow1.svg";
-import arrow2 from "../assets/img/arrow2.svg";
-import py from '../assets/img/py.svg'
-import cs from '../assets/img/cs.svg'
-import linux from '../assets/img/linux.svg'
-import js from '../assets/img/js.svg'
-import react from '../assets/img/react.svg'
-import ang from '../assets/img/angular.svg'
-import node from '../assets/img/node.svg'
-import net from '../assets/img/dotnet.svg'
-import az from '../assets/img/az.svg'
-import mgg from '../assets/img/mongo.svg'
-import dbsql from '../assets/img/dbsql.svg'
-import aws from '../assets/img/aws.svg'
-import github from '../assets/img/github.svg'
-import docker from '../assets/img/docker.svg'
-import vm from '../assets/img/vm.svg'
+const D = "https://raw.githubusercontent.com/devicons/devicon/master/icons";
+const V = "https://www.vectorlogo.zone/logos";
+const dev = (name, icon) => ({ name, src: `${D}/${icon}/${icon}-original.svg` });
 
+const lanes = [
+  {
+    title: "Cloud & DevOps", color: "#00e5ff", seconds: 42,
+    items: [
+      { name: "AWS", src: `${V}/amazon_aws/amazon_aws-icon.svg` },
+      dev("Azure", "azure"), dev("Docker", "docker"), dev("Podman", "podman"), dev("Kubernetes", "kubernetes"),
+      dev("Helm", "helm"), dev("Terraform", "terraform"),
+      { name: "CloudFormation", src: `${V}/amazon_cloudformation/amazon_cloudformation-icon.svg` },
+      dev("GitHub Actions", "githubactions"), dev("Azure DevOps", "azuredevops"), dev("Git", "git"),
+      dev("Linux", "linux"), dev("Bash", "bash"),
+    ],
+  },
+  {
+    title: "Databases & DataOps", color: "#2dffb3", seconds: 34, reverse: true,
+    items: [
+      { name: "Snowflake", src: `${V}/snowflake/snowflake-icon.svg` },
+      { name: "dbt", src: "https://github.com/dbt-labs.png?size=90" },
+      dev("Data Factory", "azuredatafactory"), dev("SQL Server", "microsoftsqlserver"), dev("Oracle", "oracle"),
+      dev("MongoDB", "mongodb"), dev("SQLite", "sqlite"), dev("Redis", "redis"),
+    ],
+  },
+  {
+    title: "Backend", color: "#5b9dff", seconds: 30,
+    items: [
+      dev("C#", "csharp"), { name: ".NET", src: `${D}/dot-net/dot-net-original.svg` }, dev("Python", "python"),
+      dev("C", "c"), dev("RabbitMQ", "rabbitmq"), { name: "Dapr", src: `${V}/daprio/daprio-icon.svg` },
+      dev("Postman", "postman"),
+    ],
+  },
+];
 
+export const Skills = () => (
+  <section className="skill" id="skills">
+    <div className="container">
+      <div className="skill-bx" data-aos="fade-up">
+        <div className="skill-head">
+          <span className="section-kicker">My Stack</span>
+          <h2 className="section-title">Skills &amp; Tools</h2>
+          <p className="skill-sub">The tools I use across cloud, databases and data platforms.</p>
+        </div>
 
-
-
-
-
-
-
-
-
-export const Skills = () => {
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
-
-  return (
-    <section className="skill" id="skills">
-      <div className="container">
-        <div className="row">
-          <div className="col-12">
-            <div className="skill-bx wow zoomIn">
-              <h2>Skills</h2>
-
-                
-              {/* <p>Experienced backend developer skilled in C#, .NET, Python, JavaScript, and Node.js.  in React, and Angular.<br></br> Expertise in Azure, SQL, NoSQL, and MongoDB. Continually learning networking, Linux, and virtualization (Kubernetes, Docker).</p> */}
-
-
-
-              <Carousel responsive={responsive} infinite={true} className="owl-carousel owl-theme skill-slider">
-                <div className="item">
-                  <img src={net} alt="Image" />
-                 
-                </div>
-                <div className="item">
-                  <img src={py} alt="Image" />
-                  {/* <h5>Cloud Servies & Data Bases</h5> */}
-                </div>
-                <div className="item">
-                  <img src={cs} alt="Image" />
-                  {/* <h5>Frontend Development</h5> */}
-                </div>
-                <div className="item">
-                  <img src={js} alt="Image" />
-                  {/* <h5>Web Development</h5> */}
-                </div>
-                <div className="item">
-                  <img src={linux} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={react} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={ang} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={node} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={az} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={mgg} alt="Image" />
-                </div>
-                <div className="item">
-                  <img src={dbsql} alt="Image" />
-                </div>
-                  <div className="item">
-                  <img src={aws} alt="Image" />
-                </div>
-                  <div className="item">
-                  <img src={docker} alt="Image" />
-                </div>  
-                  <div className="item">
-                  <img src={github} alt="Image" />
-                </div>                
-                  <div className="item">
-                  <img src={vm} alt="Image" />
-                </div>     
-              </Carousel>
+        {lanes.map((lane) => (
+          <div className="lane" key={lane.title} style={{ "--lane": lane.color }}>
+            <h3 className="lane-title">{lane.title}</h3>
+            <div className="lane-window">
+              <div
+                className={lane.reverse ? "lane-track reverse" : "lane-track"}
+                style={{ animationDuration: `${lane.seconds}s` }}
+              >
+                {/* two identical halves make the loop seamless */}
+                {[0, 1].map((half) => (
+                  <ul className="lane-half" key={half} aria-hidden={half === 1}>
+                    {[...lane.items, ...lane.items].map((it, i) => (
+                      <li className="chip" key={`${it.name}-${i}`}>
+                        <span className="chip-icon"><img src={it.src} alt="" /></span>
+                        {it.name}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
-      {/* <img className="background-image-left" src={colorSharp} alt="Image" /> */}
-    </section>
-  )
-}
+    </div>
+  </section>
+);

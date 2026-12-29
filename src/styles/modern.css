@@ -1,0 +1,62 @@
+/* moving tool lanes */
+.skill .lane { margin-top: 28px; text-align: left; }
+.skill .lane-title { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--lane); margin-bottom: 12px; }
+.lane-window { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.lane-track { display: flex; width: max-content; animation: lane-move linear infinite; }
+.lane-track.reverse { animation-direction: reverse; }
+.lane-window:hover .lane-track { animation-play-state: paused; }
+.lane-half { display: flex; list-style: none; margin: 0; padding: 6px 0; }
+.chip { display: flex; align-items: center; gap: 10px; margin-right: 14px; padding: 8px 20px 8px 8px; white-space: nowrap; font-weight: 500; color: #f5f7fb; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid color-mix(in srgb, var(--lane) 40%, transparent); transition: transform .25s, box-shadow .25s; }
+.chip:hover { transform: translateY(-4px); box-shadow: 0 8px 26px color-mix(in srgb, var(--lane) 45%, transparent); }
+.chip-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+.chip-icon img { width: 22px; height: 22px; object-fit: contain; }
+@keyframes lane-move { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lane-track { animation-play-state: paused; } }
+
+/* cards: soft lift and glow */
+.work-card, .proj-imgbx { border: 1px solid rgba(255,255,255,.09); transition: transform .35s var(--ease-out-expo), box-shadow .35s, border-color .35s; }
+.work-card:hover, .proj-imgbx:hover { border-color: rgba(0, 229, 255,.55); box-shadow: 0 22px 50px -18px rgba(0, 229, 255,.45); }
+.proj-imgbx:hover { transform: translateY(-8px); }
+.proj-imgbx img[src$=".svg"] { width: 100%; background: #0d1117; }
+.proj-imgbx img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---------- 2026 refresh: aurora, grain, glass, bento ---------- */
+body {
+  background-color: #020915 !important;
+  background-image:
+    radial-gradient(900px 600px at 12% 8%, rgba(47, 123, 255,.22), transparent 65%),
+    radial-gradient(800px 600px at 92% 28%, rgba(45, 255, 179,.16), transparent 65%),
+    radial-gradient(900px 700px at 30% 100%, rgba(0, 229, 255,.12), transparent 65%) !important;
+}
+/* film grain over everything, never blocks clicks */
+.App::after {
+  content: ""; position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.orb { opacity: .45; }
+.banner-name .name-accent { background: linear-gradient(100deg, #00e5ff, #2f7bff 55%, #2dffb3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-title, .project h2, .work-header h2, .contact-card h2 { letter-spacing: -.03em; }
+.skill-bx, .work-card, .contact-card, .banner-stats {
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+}
+.project .nav-pills .nav-link.active, .project .nav-pills .nav-link.active * { color: #030b1a !important; }
+.project .nav-pills .nav-link.active { background: #00e5ff !important; }
+/* bento: current role spans the full row */
+.work-experience .row > div:first-child { flex: 0 0 100%; max-width: 100%; }
+.work-experience .row > div:not(:first-child) { flex: 1 1 340px; max-width: 50%; }
+.work-experience .row > div:first-child .work-card { background: linear-gradient(120deg, rgba(0, 229, 255,.14), rgba(47, 123, 255,.12) 55%, rgba(45, 255, 179,.10)) !important; }
+@media (max-width: 767px) { .work-experience .row > div:not(:first-child) { max-width: 100%; } }
+
+/* ---------- live network background ---------- */
+body {
+  background-image:
+    radial-gradient(1100px 700px at 75% -5%, rgba(47,123,255,.28), transparent 65%),
+    radial-gradient(900px 700px at 0% 100%, rgba(0,229,255,.12), transparent 65%) !important;
+}
+body::before, .App::after, .banner-bg { display: none !important; }
+.net-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.banner { background: transparent !important; }
+.navbar-brand img { width: 52px; height: 52px; transition: transform .3s; }
+.navbar-brand:hover img { transform: rotate(-6deg) scale(1.08); }
